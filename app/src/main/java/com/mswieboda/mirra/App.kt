@@ -16,6 +16,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.mswieboda.mirra.knowledge.KnowledgeScreen
 import com.mswieboda.mirra.ui.theme.MirraTheme
 
 @Composable
@@ -26,16 +27,7 @@ fun App() {
         modifier = Modifier.fillMaxSize(),
         bottomBar = { NavBar(navController) }
     ) { innerPadding ->
-        NavHost(
-            navController = navController,
-            startDestination = "home",
-            modifier = Modifier.padding(innerPadding)
-        ) {
-            composable("home") { Screen { HomeScreen(navController) }  }
-            composable("mirror") { Screen { MirrorScreen(navController) }  }
-            composable("knowledge") { Screen { KnowledgeScreen(navController) } }
-            composable("settings") { Screen { SettingsScreen(navController) } }
-        }
+        AppNavigation(navController, innerPadding)
     }
 }
 
@@ -70,14 +62,6 @@ fun MirrorScreen(navController: NavHostController) {
 
     Button(onClick = { navController.navigate("settings") }) {
         Text("go to settings")
-    }
-}
-
-@Composable
-fun KnowledgeScreen(navController: NavHostController) {
-    Text(text = "Details!")
-    Button(onClick = { navController.popBackStack() }) {
-        Text("back")
     }
 }
 

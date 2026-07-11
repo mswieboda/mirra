@@ -20,3 +20,6 @@ local.properties
 .idea/dictionaries
 .idea/shelf
 .idea/usage.statistics.xml
+
+# kotlin emulator or build info
+.kotlin/
