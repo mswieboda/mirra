@@ -1,11 +1,9 @@
 package com.mswieboda.mirra.knowledge
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.navigation.NavController
 import com.mswieboda.mirra.knowledge.models.Attribute
 import com.mswieboda.mirra.knowledge.models.KnowledgeItem
 

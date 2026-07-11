@@ -1,12 +1,9 @@
 package com.mswieboda.mirra.knowledge
 
-import android.icu.text.DisplayOptions
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import com.mswieboda.mirra.knowledge.models.Category
 import com.mswieboda.mirra.knowledge.models.KnowledgeItem
