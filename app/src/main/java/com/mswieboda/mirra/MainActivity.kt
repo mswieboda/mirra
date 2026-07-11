@@ -29,74 +29,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MirraTheme {
-                Scaffold( modifier = Modifier.fillMaxSize() ) { innerPadding ->
-                    App(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                App()
             }
         }
-    }
-}
-
-@Composable
-fun App(name: String, modifier: Modifier = Modifier) {
-    val navController = rememberNavController()
-
-    NavHost(navController = navController, startDestination = "home") {
-        composable("home") { Screen(modifier) { HomeScreen(navController) }  }
-        composable("details") { Screen(modifier) { DetailsScreen(navController) } }
-        composable("settings") { Screen(modifier) { SettingsScreen(navController) } }
-    }
-}
-
-@Composable
-fun Screen(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    Surface(
-        modifier = modifier.fillMaxSize(),
-        color = MaterialTheme.colorScheme.background
-    ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            content()
-        }
-    }
-}
-
-@Composable
-fun HomeScreen(navController: NavHostController) {
-    Text(text = "Home!")
-
-    Button(onClick = { navController.navigate("details") }) {
-        Text("go to details")
-    }
-
-    Button(onClick = { navController.navigate("settings") }) {
-        Text("go to settings")
-    }
-}
-
-@Composable
-fun DetailsScreen(navController: NavHostController) {
-    Text(text = "Details!")
-    Button(onClick = { navController.popBackStack() }) {
-        Text("back")
-    }
-}
-
-@Composable
-fun SettingsScreen(navController: NavHostController) {
-    Text(text = "Settings!")
-    Button(onClick = { navController.popBackStack() }) {
-        Text("back")
-    }
-}
-
-
-@Preview(showBackground = true)
-@Composable
-fun AppPreview() {
-    MirraTheme {
-        App("Android")
     }
 }
