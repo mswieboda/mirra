@@ -3,6 +3,7 @@ package com.mswieboda.mirra
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -34,7 +35,9 @@ fun App() {
 @Composable
 fun Screen(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     Surface(
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier
+            .fillMaxSize()
+            .statusBarsPadding(),
         color = MaterialTheme.colorScheme.background
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
@@ -47,11 +50,11 @@ fun Screen(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
 fun HomeScreen(navController: NavHostController) {
     Text(text = "Home!")
 
-    Button(onClick = { navController.navigate("details") }) {
+    Button(onClick = { navController.navigate(Mirror) }) {
         Text("go to mirror")
     }
 
-    Button(onClick = { navController.navigate("settings") }) {
+    Button(onClick = { navController.navigate(Settings) }) {
         Text("go to settings")
     }
 }
@@ -60,7 +63,7 @@ fun HomeScreen(navController: NavHostController) {
 fun MirrorScreen(navController: NavHostController) {
     Text(text = "Mirror!")
 
-    Button(onClick = { navController.navigate("settings") }) {
+    Button(onClick = { navController.navigate(Settings) }) {
         Text("go to settings")
     }
 }

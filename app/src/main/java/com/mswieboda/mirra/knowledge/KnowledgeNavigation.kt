@@ -5,6 +5,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
 import androidx.navigation.toRoute
+import com.mswieboda.mirra.Screen
 import com.mswieboda.mirra.knowledge.models.Category
 import com.mswieboda.mirra.knowledge.models.KnowledgeStore
 
@@ -18,16 +19,24 @@ import kotlinx.serialization.Serializable
 fun NavGraphBuilder.addKnowledgeGraph(navController: NavController) {
     navigation<KnowledgeRoot>(startDestination = KnowledgeHome) {
         composable<KnowledgeHome> {
-            KnowledgeScreen(navController)
+            Screen { KnowledgeScreen(navController) }
         }
 
         composable<KnowledgeList> { backStackEntry ->
             val args = backStackEntry.toRoute<KnowledgeList>()
-            val items = KnowledgeStore.getItemsByCategory(Category.valueOf(args.category))
+            val category = Category.valueOf(args.category)
+            val items = KnowledgeStore.getItemsByCategory(category)
 
-            KnowledgeListScreen(items, onSelect = { item ->
-                navController.navigate(KnowledgeDetail(itemId = item.id))
-            })
+            Screen {
+                KnowledgeListScreen(
+                    category,
+                    items,
+                    onSelect = { item ->
+                        navController.navigate(KnowledgeDetail(itemId = item.id))
+                    },
+                    onBack = { navController.popBackStack() }
+                )
+            }
         }
 
         composable<KnowledgeDetail> { backStackEntry ->
@@ -35,9 +44,15 @@ fun NavGraphBuilder.addKnowledgeGraph(navController: NavController) {
             val item = KnowledgeStore.getItemById(args.itemId)
 
             item?.let {
-                KnowledgeDetailScreen(it, onSelectLinkedAttribute = { attr ->
-                    attr.targetId?.let { id -> navController.navigate(KnowledgeDetail(itemId = id)) }
-                })
+                Screen {
+                    KnowledgeDetailScreen(
+                        it,
+                        onSelectLinkedAttribute = { attr ->
+                            attr.targetId?.let { id -> navController.navigate(KnowledgeDetail(itemId = id)) }
+                        },
+                        onBack = { navController.popBackStack() }
+                    )
+                }
             }
         }
     }

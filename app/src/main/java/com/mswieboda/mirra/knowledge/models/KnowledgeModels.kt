@@ -1,7 +1,7 @@
 package com.mswieboda.mirra.knowledge.models
 
 enum class Category {
-    TAROT, ASTROLOGY, NUMEROLOGY
+    TAROT, ASTROLOGY, NUMEROLOGY, FOUNDATIONS
 }
 
 enum class SubCategory {
@@ -14,7 +14,8 @@ enum class SubCategory {
     MASTER_NUMBER,
     ANGEL_NUMBER,
     ELEMENT,
-    MODALITY
+    MODALITY,
+    POLARITY
 }
 
 data class Attribute(

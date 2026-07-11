@@ -15,15 +15,53 @@ object KnowledgeStore {
             category = Category.TAROT,
             subCategory = SubCategory.MAJOR_ARCANA,
             description = "New beginnings, optimism, and faith in the universe.",
-            metadata = mapOf("element" to "Air")
+            metadata = mapOf("Qualities" to "journey, optimistic, positive, jolly"),
+            linkedAttributes = listOf(Attribute("Element", "Air", "air"))
         ),
         KnowledgeItem(
-            id = "scorpio",
-            name = "Scorpio",
+            id = "aries",
+            name = "Aries",
             category = Category.ASTROLOGY,
             subCategory = SubCategory.SIGN,
-            description = "Intense, transformative, and deeply emotional.",
-            metadata = mapOf("element" to "Water", "modality" to "Fixed")
-        )
+            description = "Passionate, fire-y, charges in first.",
+            metadata = mapOf("Qualities" to "passion, fire, energy, charge"),
+            linkedAttributes = listOf(
+                Attribute("Element", "Fire", "fire"),
+                Attribute("Modality", "Cardinal", "cardinal"),
+                Attribute("Polarity", "Positive", "positive")
+            )
+        ),
+        KnowledgeItem(
+            id = "air",
+            name = "Air",
+            category = Category.FOUNDATIONS,
+            subCategory = SubCategory.ELEMENT,
+            description = "Wind, etc",
+            metadata = mapOf("Qualities" to "light, powerful")
+        ),
+        KnowledgeItem(
+            id = "fire",
+            name = "Fire",
+            category = Category.FOUNDATIONS,
+            subCategory = SubCategory.ELEMENT,
+            description = "Burning, melting, hot",
+            metadata = mapOf("Qualities" to "bright, hot, powerful")
+        ),
+        KnowledgeItem(
+            id = "cardinal",
+            name = "Cardinal",
+            category = Category.FOUNDATIONS,
+            subCategory = SubCategory.MODALITY,
+            description = "initiators, beginning, starters, etc",
+            metadata = mapOf("Qualities" to "initiators, beginning, starters, etc")
+        ),
+        KnowledgeItem(
+            id = "positive",
+            name = "Positive",
+            category = Category.FOUNDATIONS,
+            subCategory = SubCategory.POLARITY,
+            description = "lead, organize, manage, positive, active, male, etc",
+            metadata = mapOf("Qualities" to "positive, active, male")
+        ),
     )
 }

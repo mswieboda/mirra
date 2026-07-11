@@ -10,9 +10,10 @@ import com.mswieboda.mirra.knowledge.models.Attribute
 import com.mswieboda.mirra.knowledge.models.KnowledgeItem
 
 @Composable
-fun KnowledgeDetailScreen(item: KnowledgeItem, onSelectLinkedAttribute: (Attribute) -> Unit) {
+fun KnowledgeDetailScreen(item: KnowledgeItem, onSelectLinkedAttribute: (Attribute) -> Unit, onBack: () -> Unit) {
     Column {
-        Text(text = item.name, style = MaterialTheme.typography.headlineLarge)
+        KnowledgeHeader(item.name, onBack)
+
         Text(text = item.description)
 
         item.metadata.forEach { (key, value) ->
@@ -20,20 +21,26 @@ fun KnowledgeDetailScreen(item: KnowledgeItem, onSelectLinkedAttribute: (Attribu
         }
 
         item.linkedAttributes.forEach { attr ->
-            AttributeRow(attr, onSelect = { onSelectLinkedAttribute(attr) })
+            AttributeRow(attr, onSelect = {
+                onSelectLinkedAttribute(attr)
+            })
         }
     }
 }
 
 @Composable
 fun AttributeRow(attr: Attribute, onSelect: () -> Unit) {
-    val row = AttributeValueRow(attr.label, attr.value)
-
-    if (attr.targetId != null) TextButton(onClick = onSelect) { row } else row
+    if (attr.targetId != null) {
+        TextButton(onClick = onSelect) {
+            AttributeValueRow(attr.label, attr.value)
+        }
+    } else {
+        AttributeValueRow(attr.label, attr.value)
+    }
 }
 
 @Composable
 fun AttributeValueRow(label: String, value: String) {
     // TODO: will probably be two Text composables within Row etc
-    Text("${label}: ${value}")
+    Text("$label: $value")
 }
