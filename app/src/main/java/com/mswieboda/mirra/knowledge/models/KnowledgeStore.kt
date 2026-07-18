@@ -10,12 +10,32 @@ object KnowledgeStore {
 
     private val items = listOf(
         KnowledgeItem(
-            id = "the_fool",
+            id = "the_fool_upright",
+            rootId = "the_fool",
             name = "The Fool",
             category = Category.TAROT,
             subCategory = SubCategory.MAJOR_ARCANA,
+            alignment = Alignment.UPRIGHT,
             description = "New beginnings, optimism, and faith in the universe.",
-            metadata = mapOf("Qualities" to "journey, optimistic, positive, jolly"),
+            metadata = mapOf(
+                "Archetype" to "ecstatic traveler who views the world through the eyes of a toddler"
+                "Qualities" to "journey, optimistic, positive, jolly, naive"
+            ),
+            linkedAttributes = listOf(Attribute("Element", "Air", "air"))
+        ),
+        KnowledgeItem(
+            id = "the_fool_reversed",
+            rootId = "the_fool",
+            name = "The Fool",
+            category = Category.TAROT,
+            subCategory = SubCategory.MAJOR_ARCANA,
+            alignment = Alignment.REVERSED,
+            // TODO: switch these descriptions, metadata to reversed meanings
+            description = "New beginnings, optimism, and faith in the universe.",
+            metadata = mapOf(
+                "Archetype" to "ecstatic traveler who views the world through the eyes of a toddler"
+                "Qualities" to "journey, optimistic, positive, jolly, naive"
+            ),
             linkedAttributes = listOf(Attribute("Element", "Air", "air"))
         ),
         KnowledgeItem(

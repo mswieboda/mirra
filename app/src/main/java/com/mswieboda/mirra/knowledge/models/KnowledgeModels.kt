@@ -18,6 +18,10 @@ enum class SubCategory {
     POLARITY
 }
 
+enum class Alignment {
+    UPRIGHT, REVERSED, NONE
+}
+
 data class Attribute(
     val label: String,      // e.g., "Ruling Planet"
     val value: String,      // e.g., "Mars"
@@ -25,10 +29,12 @@ data class Attribute(
 )
 
 data class KnowledgeItem(
-    val id: String,
+    val id: String,                    // Unique ID: e.g., "the_fool_upright"
+    val rootId: String? = null,        // Group ID: e.g., "the_fool"
     val name: String,
     val category: Category,
     val subCategory: SubCategory,
+    val alignment: Alignment = Alignment.NONE, // Defaults to NONE for non-Tarot items
     val description: String,
     val iconRes: String? = null, // You can use icon strings or resource IDs
     val metadata: Map<String, String> = emptyMap(), // For flexible attributes like "Archetype", "Qualities"
