@@ -9,6 +9,7 @@ object KnowledgeStore {
         items.filter { it.category == category }
 
     private val items = listOf(
+        // --- TAROT CARDS ---
         KnowledgeItem(
             id = "the_fool_upright",
             rootId = "the_fool",
@@ -18,7 +19,7 @@ object KnowledgeStore {
             alignment = Alignment.UPRIGHT,
             description = "New beginnings, optimism, and faith in the universe.",
             metadata = mapOf(
-                "Archetype" to "ecstatic traveler who views the world through the eyes of a toddler"
+                "Archetype" to "ecstatic traveler who views the world through the eyes of a toddler",
                 "Qualities" to "journey, optimistic, positive, jolly, naive"
             ),
             linkedAttributes = listOf(Attribute("Element", "Air", "air"))
@@ -33,11 +34,28 @@ object KnowledgeStore {
             // TODO: switch these descriptions, metadata to reversed meanings
             description = "New beginnings, optimism, and faith in the universe.",
             metadata = mapOf(
-                "Archetype" to "ecstatic traveler who views the world through the eyes of a toddler"
+                "Archetype" to "ecstatic traveler who views the world through the eyes of a toddler",
                 "Qualities" to "journey, optimistic, positive, jolly, naive"
             ),
             linkedAttributes = listOf(Attribute("Element", "Air", "air"))
         ),
+
+        // --- PLANETS ---
+        KnowledgeItem(
+            id = "mars",
+            name = "Mars",
+            category = Category.ASTROLOGY,
+            subCategory = SubCategory.PLANET,
+            description = "Passionate, fire, war, aggression.",
+            metadata = mapOf("Qualities" to "passion, fire, energy, charge"),
+            linkedAttributes = listOf(
+                Attribute("Element", "Fire", "fire"),
+                Attribute("Modality", "Cardinal", "cardinal"),
+                Attribute("Polarity", "Positive", "positive")
+            )
+        ),
+
+        // --- ASTROLOGY SIGNS ---
         KnowledgeItem(
             id = "aries",
             name = "Aries",
@@ -51,6 +69,8 @@ object KnowledgeStore {
                 Attribute("Polarity", "Positive", "positive")
             )
         ),
+
+        // --- ELEMENTS ---
         KnowledgeItem(
             id = "air",
             name = "Air",
@@ -67,6 +87,8 @@ object KnowledgeStore {
             description = "Burning, melting, hot",
             metadata = mapOf("Qualities" to "bright, hot, powerful")
         ),
+
+        // --- MODALITIES ---
         KnowledgeItem(
             id = "cardinal",
             name = "Cardinal",
@@ -75,6 +97,8 @@ object KnowledgeStore {
             description = "initiators, beginning, starters, etc",
             metadata = mapOf("Qualities" to "initiators, beginning, starters, etc")
         ),
+
+        // --- POLARITIES ---
         KnowledgeItem(
             id = "positive",
             name = "Positive",
